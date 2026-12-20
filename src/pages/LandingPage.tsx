@@ -772,6 +772,7 @@ export default function LandingPage() {
 
           <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
             {[
+              ['https://pixmatic.ch/impressum/', 'Impressum'],
               ['https://pixmatic.ch/datenschutz', 'Datenschutz'],
               ['https://pixmatic.ch/agb', 'AGB'],
               ['mailto:info@pixmatic.ch', 'Kontakt'],

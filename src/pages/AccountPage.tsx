@@ -855,6 +855,7 @@ function PrivacySection() {
           {[
             { label: 'Datenschutzerklärung', href: 'https://pixmatic.ch/datenschutz' },
             { label: 'AGB', href: 'https://pixmatic.ch/agb' },
+            { label: 'Impressum', href: 'https://pixmatic.ch/impressum/' },
           ].map(({ label, href }) => (
             <button key={label} type="button" onClick={() => openExternal(href)}
               className="btn-glass"
