@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Cookie } from 'lucide-react';
 import { analyticsAvailable, getConsent, setConsent } from '../../lib/analytics';
 import { useT } from '../../lib/i18n';
@@ -25,15 +26,19 @@ export default function CookieBanner() {
     setOffen(false);
   };
 
-  return (
+  // Portal direkt in <body>: die Startseite hat eigene Ebenen und Scroll-Container,
+  // ein Banner im App-Baum lag dort hinter dem Inhalt (gemessen 01.01.2027).
+  return createPortal(
     <div
       role="dialog"
       aria-live="polite"
       aria-label={t('Cookie-Einstellungen')}
-      className="glass"
       style={{
+        background: 'var(--bg-overlay)', border: '1px solid var(--border-default)',
+        backdropFilter: 'blur(16px) saturate(1.2)', WebkitBackdropFilter: 'blur(16px) saturate(1.2)',
+        color: 'var(--text-1)',
         position: 'fixed', left: 16, right: 16, bottom: 'calc(16px + env(safe-area-inset-bottom, 0px))',
-        maxWidth: 560, margin: '0 auto', zIndex: 10000,
+        maxWidth: 560, margin: '0 auto', zIndex: 2147483000, isolation: 'isolate',
         borderRadius: 'var(--radius-xl)', padding: '18px 20px',
         boxShadow: '0 12px 40px rgba(0,0,0,0.35)',
       }}
@@ -64,6 +69,7 @@ export default function CookieBanner() {
           {t('Zustimmen')}
         </button>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
