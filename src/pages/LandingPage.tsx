@@ -3,6 +3,7 @@ import { LogoIcon } from '../components/layout/Logo';
 import AuthPage from './AuthPage';
 import { useIsMobile } from '../hooks/useBreakpoint';
 import { openExternal } from '../lib/openExternal';
+import { openConsentSettings } from '../lib/analytics';
 import { useT, useI18n } from '../lib/i18n';
 import {
   FileText, Sparkles, Globe, Clock, Share2, Download,
@@ -23,7 +24,7 @@ const FEATURES = [
   { icon: Users,        color: '#30D158', title: 'Mehrere Personen & Mappen',      desc: 'Verwalte CVs für verschiedene Personen oder erstelle mehrere Versionen für verschiedene Stellen.' },
   { icon: Mail,         color: '#FF6B6B', title: 'Anschreiben-Vorlagen',           desc: '4 professionelle Strukturen als Startpunkt – individuell anpassbar, mit KI-Unterstützung.' },
   { icon: BookOpen,     color: '#64D2FF', title: 'Strukturierter Editor',          desc: 'Alle Sektionen – Person, Erfahrung, Ausbildung, Skills, Projekte – übersichtlich und intuitiv.' },
-  { icon: Shield,       color: '#4CAF50', title: 'DSGVO-konform & sicher',         desc: 'Deine Daten bleiben in der Schweiz. Kein Tracking, keine Weitergabe an Dritte.' },
+  { icon: Shield,       color: '#4CAF50', title: 'DSGVO-konform & sicher',         desc: 'Deine Lebenslaufdaten bleiben in der Schweiz. Statistik nur mit deiner Zustimmung, ohne persönliche Daten.' },
 ];
 
 const AI_FEATURES = [
@@ -776,8 +777,9 @@ export default function LandingPage() {
               ['https://pixmatic.ch/datenschutz', 'Datenschutz'],
               ['https://pixmatic.ch/agb', 'AGB'],
               ['mailto:info@pixmatic.ch', 'Kontakt'],
+              ['#cookies', 'Cookie-Einstellungen'],
             ].map(([href, label]) => (
-              <button key={label} type="button" className="tap44" onClick={() => openExternal(href)}
+              <button key={label} type="button" className="tap44" onClick={() => (href === '#cookies' ? openConsentSettings() : openExternal(href))}
                 style={{ fontSize: 13, color: 'var(--text-3)', background: 'none', border: 'none', padding: 0, cursor: 'pointer', transition: 'color 0.2s' }}
                 onMouseEnter={e => (e.currentTarget.style.color = 'var(--text-2)')}
                 onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-3)')}>

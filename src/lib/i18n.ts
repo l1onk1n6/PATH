@@ -326,8 +326,15 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'Alle Sektionen – Person, Erfahrung, Ausbildung, Skills, Projekte – übersichtlich und intuitiv.':
       'All sections – person, experience, education, skills, projects – clear and intuitive.',
     'DSGVO-konform & sicher': 'GDPR-compliant & secure',
-    'Deine Daten bleiben in der Schweiz. Kein Tracking, keine Weitergabe an Dritte.':
-      'Your data stays in Switzerland. No tracking, no sharing with third parties.',
+    'Deine Lebenslaufdaten bleiben in der Schweiz. Statistik nur mit deiner Zustimmung, ohne persönliche Daten.':
+      'Your CV data stays in Switzerland. Statistics only with your consent, without personal data.',
+    // ── Cookie-Banner ─────────────────────────────────────
+    'Cookie-Einstellungen': 'Cookie settings',
+    'Darf PATH anonyme Statistiken erheben?': 'May PATH collect anonymous statistics?',
+    'Mit deiner Zustimmung nutzen wir Google Analytics, um zu sehen, welche Seiten genutzt werden. Dein Lebenslauf, dein Name und deine Eingaben werden dabei nie übermittelt. Du kannst die Wahl jederzeit in der Fusszeile oder im Konto ändern.':
+      'With your consent we use Google Analytics to see which pages are used. Your CV, your name and your entries are never transmitted. You can change your choice at any time in the footer or in your account.',
+    'Ablehnen': 'Decline',
+    'Zustimmen': 'Accept',
     'Anschreiben generieren': 'Generate cover letter',
     'Stelle, Unternehmen und Ton eingeben – Claude AI schreibt in Sekunden ein vollständiges, individuelles Anschreiben.':
       'Enter position, company and tone – Claude AI writes a complete, customized cover letter in seconds.',
