@@ -41,7 +41,11 @@ const ROUTE_TITLES: Record<string, string> = {
 let geladen = false;
 
 export function analyticsAvailable(): boolean {
-  return typeof window !== 'undefined' && !Capacitor.isNativePlatform();
+  if (typeof window === 'undefined' || Capacitor.isNativePlatform()) return false;
+  // Vorgerendertes HTML (scripts/prerender.mjs besucht /?prerender=1) darf keinen
+  // Banner enthalten: er stuende sonst als tote Kopie neben dem echten im <body>.
+  if (new URLSearchParams(window.location.search).has('prerender')) return false;
+  return true;
 }
 
 export function getConsent(): Consent | null {
