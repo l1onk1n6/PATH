@@ -4,28 +4,32 @@ import AuthPage from './AuthPage';
 import { useIsMobile } from '../hooks/useBreakpoint';
 import { openExternal } from '../lib/openExternal';
 import { openConsentSettings } from '../lib/analytics';
+import PaperPreview from '../components/landing/PaperPreview';
 import { useT, useI18n } from '../lib/i18n';
 import {
-  FileText, Sparkles, Globe, Clock, Share2, Download,
-  Check, ChevronRight, ArrowRight, Star, ClipboardList, Mail, Import,
-  Users, Bell, Shield, PenLine, Wand2, Brain, Languages,
-  BookOpen, Layers, Smartphone,
+  FileText, Sparkles, Download, Check, ChevronRight, ArrowRight, ClipboardList, Import, Shield, PenLine, Wand2, Brain, Languages, Smartphone,
 } from 'lucide-react';
 
-const FEATURES = [
-  { icon: FileText,     color: '#007AFF', title: '15+ professionelle Vorlagen',   desc: 'Von klassisch bis modern – für jede Branche und jeden Stil. Pixelgenaue PDFs direkt aus dem Browser.' },
-  { icon: Download,     color: '#34C759', title: 'PDF-Export mit einem Klick',     desc: 'Druckfertiges PDF in Sekunden – perfekt formatiert für Online-Bewerbungen und den Postversand.' },
-  { icon: ClipboardList,color: '#5856D6', title: 'Bewerbungs-Tracker',             desc: 'Alle Bewerbungen im Überblick: Status, Deadline, Notizen und verknüpfte Unterlagen an einem Ort.' },
-  { icon: Bell,         color: '#FF9F0A', title: 'Deadline-Reminder',              desc: 'Verpasse keine Bewerbungsfrist mehr – automatische Erinnerungen für alle offenen Bewerbungen.' },
-  { icon: Share2,       color: '#FF2D55', title: 'Online teilen',                  desc: 'Erstelle einen öffentlichen Link zu deinem Lebenslauf – ideal für LinkedIn, E-Mail und digitale Bewerbungen.' },
-  { icon: Clock,        color: '#5AC8FA', title: 'Versionshistorie',               desc: 'Speichere Versionen deines CVs und stelle frühere Stände jederzeit wieder her.' },
-  { icon: Globe,        color: '#FF6B35', title: 'Mehrsprachig',                   desc: 'KI-gestützte Übersetzung deines Lebenslaufs in jede Sprache – für internationale Bewerbungen.' },
-  { icon: Layers,       color: '#AF52DE', title: 'Eigene Sektionen',               desc: 'Füge beliebige Sektionen hinzu – Publikationen, Projekte, Ehrenamt und mehr.' },
-  { icon: Users,        color: '#30D158', title: 'Mehrere Personen & Mappen',      desc: 'Verwalte CVs für verschiedene Personen oder erstelle mehrere Versionen für verschiedene Stellen.' },
-  { icon: Mail,         color: '#FF6B6B', title: 'Anschreiben-Vorlagen',           desc: '4 professionelle Strukturen als Startpunkt – individuell anpassbar, mit KI-Unterstützung.' },
-  { icon: BookOpen,     color: '#64D2FF', title: 'Strukturierter Editor',          desc: 'Alle Sektionen – Person, Erfahrung, Ausbildung, Skills, Projekte – übersichtlich und intuitiv.' },
-  { icon: Shield,       color: '#4CAF50', title: 'DSGVO-konform & sicher',         desc: 'Deine Lebenslaufdaten bleiben in der Schweiz. Statistik nur mit deiner Zustimmung, ohne persönliche Daten.' },
+// Design 01.01.2027: vier Kernvorteile gross, der Rest als kompakte Liste (vorher 12 gleich grosse Karten).
+const TOP_FEATURES = [
+  { icon: FileText,      color: '#0A84FF', title: '20 echte Vorlagen',           desc: 'Von klassisch bis kreativ, Akzentfarbe frei wählbar. Was du siehst, ist genau das PDF, das du verschickst.' },
+  { icon: PenLine,       color: '#BF5AF2', title: 'Anschreiben mit KI',         desc: 'Stelle und Firma eingeben, Ton wählen: ein fertiger Entwurf in Sekunden, den du frei anpasst.' },
+  { icon: ClipboardList, color: '#30D158', title: 'Bewerbungen im Griff',        desc: 'Status, Fristen und die passenden Unterlagen pro Bewerbung, mit Erinnerung vor Ablauf.' },
+  { icon: Download,      color: '#FF9F0A', title: 'PDF mit einem Klick',         desc: 'Druckfertig für Online-Portal und Post, oder als Link zum Teilen.' },
 ];
+const MORE_FEATURES = [
+  'Online teilen per Link', 'Versionshistorie', 'Übersetzung per KI', 'Eigene Sektionen',
+  'Mehrere Personen & Mappen', 'LinkedIn-Import', 'Anschreiben-Vorlagen', 'Deutsch & Englisch',
+];
+const GALLERY = [
+  { id: 'modern', name: 'Modern', accent: '#0A84FF' },
+  { id: 'minimal', name: 'Minimal', accent: '#30D158' },
+  { id: 'elegant', name: 'Elegant', accent: '#A2845E' },
+  { id: 'nordic', name: 'Nordic', accent: '#64D2FF' },
+  { id: 'corporate', name: 'Corporate', accent: '#5E5CE6' },
+  { id: 'creative', name: 'Creative', accent: '#FF375F' },
+];
+
 
 const AI_FEATURES = [
   {
@@ -417,7 +421,7 @@ export default function LandingPage() {
           </div>
 
           <div style={{ display: 'flex', gap: 20, marginTop: 28, flexWrap: 'wrap' }}>
-            {['Kostenlos starten', 'Keine Kreditkarte nötig', 'DSGVO-konform'].map(label => (
+            {['Kostenlos starten', 'Keine Kreditkarte nötig', 'Schweizer Anbieter'].map(label => (
               <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--text-4)' }}>
                 <Check size={14} style={{ color: '#34C759', flexShrink: 0 }} /> {t(label)}
               </div>
@@ -425,33 +429,37 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* Right: mock UI */}
-        {!isMobile && <MockAppPreview />}
+        {/* Rechts: echte Vorlage mit Beispieldaten statt Attrappe */}
+        <div style={{ position: 'relative', flexShrink: 0, width: isMobile ? 300 : 440, height: isMobile ? 300 : 440, alignSelf: 'center' }}>
+          <div style={{ position: 'absolute', right: isMobile ? 0 : 10, top: isMobile ? 10 : 20 }}>
+            <PaperPreview templateId="elegant" accent="#A2845E" width={isMobile ? 200 : 290} tilt={6} crop={0.8} />
+          </div>
+          <div style={{ position: 'absolute', left: 0, top: 0 }}>
+            <PaperPreview templateId="modern" accent="#0A84FF" width={isMobile ? 230 : 330} tilt={-3} crop={0.8} />
+          </div>
+        </div>
       </section>
 
-      {/* ── Stats bar ───────────────────────────────────────── */}
+      {/* ── Vertrauen (ersetzt die Kennzahlenleiste) ─────────── */}
       <div style={{
-        borderTop: '1px solid rgba(var(--rgb-fg),0.07)',
-        borderBottom: '1px solid rgba(var(--rgb-fg),0.07)',
-        background: 'rgba(var(--rgb-fg),0.03)',
-        padding: '28px 48px',
+        borderTop: '1px solid rgba(var(--rgb-fg),0.07)', borderBottom: '1px solid rgba(var(--rgb-fg),0.07)',
+        background: 'rgba(var(--rgb-fg),0.03)', padding: isMobile ? '22px 24px' : '24px 48px',
       }}>
-        <div style={{
-          maxWidth: 900, margin: '0 auto',
-          display: 'flex', justifyContent: 'space-around', flexWrap: 'wrap', gap: 24,
-        }}>
+        <div style={{ maxWidth: 1000, margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(4, 1fr)', gap: isMobile ? 16 : 24 }}>
           {[
-            ['15+', 'Professionelle Vorlagen'],
-            ['4x', 'KI-Features (Claude AI)'],
-            ['1-Klick', 'PDF-Export'],
-            ['100%', 'DSGVO-konform'],
-            ['CHF 0', 'Kostenlos starten'],
-          ].map(([val, label]) => (
-            <div key={label} style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 28, fontWeight: 800, letterSpacing: '-0.5px', color: '#fff' }}>{val}</div>
-              <div style={{ fontSize: 13, color: 'var(--text-4)', marginTop: 4 }}>{t(label)}</div>
-            </div>
-          ))}
+            [Shield, 'Schweizer Anbieter', 'pixmatic, Altstätten SG'],
+            [Check, 'Gratis starten', 'ohne Kreditkarte'],
+            [FileText, '20 Vorlagen', '6 davon gratis'],
+            [Sparkles, 'KI nur auf Klick', 'Texte gehen nie ungefragt raus'],
+          ].map(([Icon, a, b]) => {
+            const I = Icon as typeof Shield;
+            return (
+              <div key={a as string} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <I size={18} style={{ color: '#34C759', flexShrink: 0 }} />
+                <div><div style={{ fontSize: 14, fontWeight: 700 }}>{t(a as string)}</div><div style={{ fontSize: 12, color: 'var(--text-4)' }}>{t(b as string)}</div></div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -466,30 +474,45 @@ export default function LandingPage() {
           </p>
         </div>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(280px, 1fr))',
-          gap: 20,
-        }}>
-          {FEATURES.map(({ icon: Icon, color, title, desc }) => (
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', gap: 20 }}>
+          {TOP_FEATURES.map(({ icon: Icon, color, title, desc }) => (
             <div key={title} style={{
-              background: 'rgba(var(--rgb-fg),0.04)',
-              border: '1px solid rgba(var(--rgb-fg),0.08)',
-              borderRadius: 20, padding: 28,
-              transition: 'background 0.2s, border-color 0.2s, transform 0.2s',
-              cursor: 'default',
-            }}
-              onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.background = 'rgba(var(--rgb-fg),0.07)'; (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-3px)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.background = 'rgba(var(--rgb-fg),0.04)'; (e.currentTarget as HTMLDivElement).style.transform = 'none'; }}>
-              <div style={{
-                width: 44, height: 44, borderRadius: 12, marginBottom: 18,
-                background: `${color}22`, border: `1px solid ${color}44`,
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-              }}>
-                <Icon size={20} style={{ color }} />
+              background: 'rgba(var(--rgb-fg),0.04)', border: '1px solid rgba(var(--rgb-fg),0.08)',
+              borderRadius: 22, padding: isMobile ? 24 : 32, display: 'flex', gap: 18, alignItems: 'flex-start',
+            }}>
+              <div style={{ width: 48, height: 48, borderRadius: 14, flexShrink: 0, background: `${color}22`, border: `1px solid ${color}44`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Icon size={22} style={{ color }} />
               </div>
-              <h3 style={{ fontSize: 17, fontWeight: 700, margin: '0 0 10px' }}>{t(title)}</h3>
-              <p style={{ fontSize: 14, color: 'var(--text-4)', margin: 0, lineHeight: 1.6 }}>{t(desc)}</p>
+              <div>
+                <h3 style={{ fontSize: 19, fontWeight: 700, margin: '2px 0 8px' }}>{t(title)}</h3>
+                <p style={{ fontSize: 15, color: 'var(--text-3)', margin: 0, lineHeight: 1.6 }}>{t(desc)}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px 22px', marginTop: 32 }}>
+          {MORE_FEATURES.map(f => (
+            <span key={f} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14, color: 'var(--text-3)' }}>
+              <Check size={14} style={{ color: '#34C759' }} /> {t(f)}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Vorlagen-Galerie (echte Vorlagen, Beispieldaten) ───── */}
+      <section id="templates" style={{ padding: isMobile ? '40px 0 80px' : '40px 48px 100px', maxWidth: 1200, margin: '0 auto' }}>
+        <div style={{ textAlign: 'center', marginBottom: 40, padding: '0 24px' }}>
+          <h2 style={{ fontSize: isMobile ? 30 : 42, fontWeight: 800, margin: '0 0 14px', letterSpacing: '-0.8px' }}>{t('So sieht dein PDF aus')}</h2>
+          <p style={{ fontSize: 17, color: 'var(--text-4)', margin: 0 }}>{t('Sechs von zwanzig Vorlagen – mit Beispieldaten, genau wie im Export.')}</p>
+        </div>
+        <div style={{
+          display: isMobile ? 'flex' : 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: isMobile ? 16 : 28,
+          overflowX: isMobile ? 'auto' : undefined, padding: isMobile ? '0 24px 12px' : 0, scrollSnapType: isMobile ? 'x mandatory' : undefined,
+        }}>
+          {GALLERY.map(g => (
+            <div key={g.id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, scrollSnapAlign: 'center' }}>
+              <PaperPreview templateId={g.id} accent={g.accent} width={isMobile ? 240 : 320} crop={0.62} shadow />
+              <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-2)' }}>{g.name}</div>
             </div>
           ))}
         </div>
@@ -592,132 +615,16 @@ export default function LandingPage() {
       {/* ── Pricing ─────────────────────────────────────────── */}
       <PricingSection isMobile={isMobile} onRegister={() => setShowAuth('register')} />
 
-      {/* ── Testimonials / Trust ────────────────────────────── */}
-      <section style={{
-        padding: isMobile ? '60px 24px' : '80px 48px',
-        background: 'rgba(var(--rgb-fg),0.02)',
-        borderTop: '1px solid rgba(var(--rgb-fg),0.06)',
-      }}>
-        <div style={{ maxWidth: 900, margin: '0 auto', textAlign: 'center' }}>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 3, marginBottom: 20 }}>
-            {[...Array(5)].map((_, i) => <Star key={i} size={18} style={{ color: '#FF9F0A', fill: '#FF9F0A' }} />)}
+      {/* ── App-Hinweis (nur, was es wirklich gibt) ────────────── */}
+      <section style={{ padding: isMobile ? '40px 24px' : '48px', borderTop: '1px solid rgba(var(--rgb-fg),0.06)', borderBottom: '1px solid rgba(var(--rgb-fg),0.06)' }}>
+        <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex', alignItems: 'center', gap: 18, flexDirection: isMobile ? 'column' : 'row', textAlign: isMobile ? 'center' : 'left' }}>
+          <div style={{ width: 52, height: 52, borderRadius: 14, flexShrink: 0, background: 'rgba(52,199,89,0.14)', border: '1px solid rgba(52,199,89,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#34C759' }}>
+            <Smartphone size={24} />
           </div>
-          <blockquote style={{ fontSize: isMobile ? 20 : 26, fontWeight: 600, margin: '0 0 20px', lineHeight: 1.4, letterSpacing: '-0.3px' }}>
-            "Endlich eine Bewerbungs-App die nicht aussieht wie aus den 90ern — und trotzdem in der Schweiz funktioniert."
-          </blockquote>
-          <div style={{ fontSize: 14, color: 'var(--text-4)' }}>{t('Zufriedener Nutzer aus Zürich')}</div>
-        </div>
-      </section>
-
-      {/* ── Mobile Apps Teaser ──────────────────────────────── */}
-      <section style={{
-        padding: isMobile ? '80px 24px' : '100px 48px',
-        background: 'linear-gradient(180deg, rgba(52,199,89,0.04) 0%, rgba(0,122,255,0.05) 100%)',
-        borderTop: '1px solid rgba(var(--rgb-fg),0.06)',
-        borderBottom: '1px solid rgba(var(--rgb-fg),0.06)',
-      }}>
-        <div style={{ maxWidth: 900, margin: '0 auto', textAlign: 'center' }}>
-          {/* Badge */}
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: 7,
-            fontSize: 12, fontWeight: 700, padding: '5px 14px', borderRadius: 99,
-            background: 'rgba(52,199,89,0.15)', border: '1px solid rgba(52,199,89,0.3)',
-            color: '#34C759', marginBottom: 24, letterSpacing: '0.06em',
-          }}>
-            <Smartphone size={12} /> DEMNÄCHST VERFÜGBAR
+          <div>
+            <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 4 }}>{t('Android-App in Vorbereitung')}</div>
+            <div style={{ fontSize: 14, color: 'var(--text-3)', lineHeight: 1.6 }}>{t('PATH läuft schon heute im Browser auf Handy, Tablet und Computer – ohne Installation.')}</div>
           </div>
-
-          <h2 style={{ fontSize: isMobile ? 30 : 42, fontWeight: 800, margin: '0 0 16px', letterSpacing: '-0.8px' }}>
-            {t('PATH kommt auf')}{' '}
-            <span style={{
-              background: 'linear-gradient(135deg, #34C759 0%, #007AFF 100%)',
-              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-            }}>
-              {t('Android & iOS')}
-            </span>
-          </h2>
-          <p style={{ fontSize: 17, color: 'var(--text-4)', margin: '0 auto 52px', maxWidth: 520, lineHeight: 1.65 }}>
-            {t('Alle deine Bewerbungsunterlagen immer dabei — bearbeiten, exportieren und teilen, direkt vom Handy.')}
-          </p>
-
-          {/* Platform cards */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
-            gap: 20, marginBottom: 40,
-          }}>
-            {/* Android */}
-            <div style={{
-              background: 'rgba(52,199,89,0.07)',
-              border: '1px solid rgba(52,199,89,0.2)',
-              borderRadius: 24, padding: isMobile ? 28 : 36,
-              display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16,
-              transition: 'background 0.2s, transform 0.2s',
-            }}
-              onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.background = 'rgba(52,199,89,0.12)'; (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-3px)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.background = 'rgba(52,199,89,0.07)'; (e.currentTarget as HTMLDivElement).style.transform = 'none'; }}>
-              {/* Android icon */}
-              <div style={{ width: 64, height: 64, borderRadius: 20, background: 'rgba(52,199,89,0.15)', border: '1px solid rgba(52,199,89,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <AndroidIcon />
-              </div>
-              <div>
-                <div style={{ fontSize: 20, fontWeight: 800, marginBottom: 6 }}>{t('Android')}</div>
-                <div style={{ fontSize: 14, color: 'var(--text-4)', lineHeight: 1.5 }}>{t('Google Play Store')}</div>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%', textAlign: 'left' }}>
-                {['Volle Offline-Unterstützung', 'Push-Erinnerungen für Deadlines', 'Native PDF-Speicherung'].map(f => (
-                  <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--text-3)' }}>
-                    <Check size={14} style={{ color: '#34C759', flexShrink: 0 }} /> {f}
-                  </div>
-                ))}
-              </div>
-              <div style={{
-                width: '100%', padding: '12px 20px', borderRadius: 12, marginTop: 4,
-                background: 'rgba(52,199,89,0.15)', border: '1px solid rgba(52,199,89,0.3)',
-                fontSize: 14, fontWeight: 600, color: '#34C759', textAlign: 'center',
-              }}>
-                {t('Bald im Play Store')}
-              </div>
-            </div>
-
-            {/* iOS */}
-            <div style={{
-              background: 'rgba(0,122,255,0.07)',
-              border: '1px solid rgba(0,122,255,0.2)',
-              borderRadius: 24, padding: isMobile ? 28 : 36,
-              display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16,
-              transition: 'background 0.2s, transform 0.2s',
-            }}
-              onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.background = 'rgba(0,122,255,0.12)'; (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-3px)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.background = 'rgba(0,122,255,0.07)'; (e.currentTarget as HTMLDivElement).style.transform = 'none'; }}>
-              {/* Apple icon */}
-              <div style={{ width: 64, height: 64, borderRadius: 20, background: 'rgba(0,122,255,0.15)', border: '1px solid rgba(0,122,255,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <AppleIcon />
-              </div>
-              <div>
-                <div style={{ fontSize: 20, fontWeight: 800, marginBottom: 6 }}>iPhone & iPad</div>
-                <div style={{ fontSize: 14, color: 'var(--text-4)', lineHeight: 1.5 }}>{t('Apple App Store')}</div>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%', textAlign: 'left' }}>
-                {['Nahtlose iCloud-Synchronisation', 'Face ID & Touch ID Login', 'Apple Pencil Unterstützung'].map(f => (
-                  <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--text-3)' }}>
-                    <Check size={14} style={{ color: '#007AFF', flexShrink: 0 }} /> {f}
-                  </div>
-                ))}
-              </div>
-              <div style={{
-                width: '100%', padding: '12px 20px', borderRadius: 12, marginTop: 4,
-                background: 'rgba(0,122,255,0.15)', border: '1px solid rgba(0,122,255,0.3)',
-                fontSize: 14, fontWeight: 600, color: '#007AFF', textAlign: 'center',
-              }}>
-                {t('Bald im App Store')}
-              </div>
-            </div>
-          </div>
-
-          <p style={{ fontSize: 13, color: 'var(--text-4)', margin: 0 }}>
-            {t('Web-App bereits jetzt kostenlos nutzbar — Apps folgen in Kürze.')}
-          </p>
         </div>
       </section>
 
@@ -753,7 +660,7 @@ export default function LandingPage() {
             Jetzt kostenlos starten <ChevronRight size={20} />
           </button>
           <div style={{ marginTop: 20, fontSize: 13, color: 'var(--text-4)' }}>
-            Kein Abo nötig · Jederzeit kündbar · DSGVO-konform
+            Kein Abo nötig · Jederzeit kündbar · Datenschutz nach revDSG & DSGVO
           </div>
         </div>
       </section>
@@ -945,103 +852,3 @@ function PricingSection({ isMobile, onRegister }: { isMobile: boolean; onRegiste
   );
 }
 
-function AndroidIcon() {
-  return (
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-      <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.85.26l-1.86 3.22A9.96 9.96 0 0 0 12 8c-1.64 0-3.18.42-4.53 1.13L5.67 5.91a.64.64 0 0 0-.85-.26c-.3.16-.42.54-.26.85L6.4 9.48A9.96 9.96 0 0 0 2 18h20a9.96 9.96 0 0 0-4.4-8.52zM8.5 15.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" fill="#34C759"/>
-    </svg>
-  );
-}
-
-function AppleIcon() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.37 2.83zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" fill="#007AFF"/>
-    </svg>
-  );
-}
-
-function MockAppPreview() {
-  const t = useT();
-  return (
-    <div style={{ flex: '0 0 auto', width: 340, position: 'relative' }}>
-      {/* Dezenter Glow im Hintergrund — passt zum reduzierten Look */}
-      <div style={{
-        position: 'absolute', inset: -32,
-        background: 'radial-gradient(ellipse at center, rgba(0,122,255,0.10) 0%, transparent 70%)',
-        pointerEvents: 'none',
-      }} />
-
-      {/* Main card — solide Calm-Surface */}
-      <div style={{
-        background: '#16161a',
-        border: '1px solid rgba(var(--rgb-fg),0.06)',
-        borderRadius: 22,
-        padding: 24,
-        boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
-        animation: 'float 5s ease-in-out infinite',
-        position: 'relative', zIndex: 1,
-      }}>
-        {/* Top bar */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20 }}>
-          <div style={{ width: 32, height: 32, borderRadius: 8, background: 'linear-gradient(135deg, #34C759, #00C7BE)', flexShrink: 0 }} />
-          <div>
-            <div style={{ fontSize: 13, fontWeight: 700 }}>{t('Max Mustermann')}</div>
-            <div style={{ fontSize: 11, color: 'var(--text-4)' }}>{t('Softwareentwickler')}</div>
-          </div>
-          <div style={{ marginLeft: 'auto', fontSize: 10, padding: '3px 8px', borderRadius: 99, background: 'rgba(0,122,255,0.15)', border: '1px solid rgba(0,122,255,0.25)', color: 'var(--ios-blue)' }}>
-            Modern
-          </div>
-        </div>
-
-        {/* Progress/sections */}
-        {[
-          { label: 'Persönliche Daten', pct: 100, color: 'var(--ios-green)' },
-          { label: 'Berufserfahrung', pct: 80, color: 'var(--ios-blue)' },
-          { label: 'Ausbildung', pct: 100, color: 'var(--ios-green)' },
-          { label: 'Fähigkeiten', pct: 60, color: 'var(--ios-amber)' },
-          { label: 'Anschreiben', pct: 45, color: 'var(--ios-purple)' },
-        ].map(({ label, pct, color }) => (
-          <div key={label} style={{ marginBottom: 12 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, marginBottom: 5, color: 'var(--text-3)' }}>
-              <span>{t(label)}</span>
-              <span style={{ color }}>{pct}%</span>
-            </div>
-            <div style={{ height: 4, borderRadius: 2, background: 'rgba(var(--rgb-fg),0.06)', overflow: 'hidden' }}>
-              <div style={{ height: '100%', width: `${pct}%`, background: color, borderRadius: 2, opacity: 0.85 }} />
-            </div>
-          </div>
-        ))}
-
-        {/* CTA in card */}
-        <div style={{
-          marginTop: 20, padding: '10px 14px', borderRadius: 12,
-          background: 'linear-gradient(135deg, rgba(0,122,255,0.18), rgba(88,86,214,0.14))',
-          border: '1px solid rgba(0,122,255,0.22)',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12,
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <Download size={14} style={{ color: '#007AFF' }} />
-            <span>PDF exportieren</span>
-          </div>
-          <ArrowRight size={14} style={{ color: 'var(--text-4)' }} />
-        </div>
-      </div>
-
-      {/* Floating badge — solide statt blur */}
-      <div style={{
-        position: 'absolute', bottom: -16, right: -16,
-        background: '#1a1a20',
-        border: '1px solid rgba(255,159,10,0.3)',
-        borderRadius: 14, padding: '10px 16px',
-        display: 'flex', alignItems: 'center', gap: 6,
-        fontSize: 13, fontWeight: 600,
-        boxShadow: '0 4px 12px rgba(0,0,0,0.4)',
-        zIndex: 2,
-      }}>
-        <Sparkles size={14} style={{ color: '#FF9F0A' }} />
-        KI-Assistent aktiv
-      </div>
-    </div>
-  );
-}
