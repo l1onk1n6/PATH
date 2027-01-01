@@ -17,6 +17,7 @@ import { useIsMobile } from '../hooks/useBreakpoint';
 import { getPdfExportCount } from '../lib/pdfExports';
 import { shareLink } from '../lib/shareLink';
 import { openExternal } from '../lib/openExternal';
+import { openConsentSettings } from '../lib/analytics';
 import { getSupabase, isSupabaseConfigured } from '../lib/supabase';
 import { resetOnboarding } from '../lib/onboarding';
 import { getStoredTheme, setStoredTheme, type Theme as ThemeChoice } from '../lib/theme';
@@ -856,8 +857,9 @@ function PrivacySection() {
             { label: 'Datenschutzerklärung', href: 'https://pixmatic.ch/datenschutz' },
             { label: 'AGB', href: 'https://pixmatic.ch/agb' },
             { label: 'Impressum', href: 'https://pixmatic.ch/impressum/' },
+            { label: 'Cookie-Einstellungen', href: '#cookies' },
           ].map(({ label, href }) => (
-            <button key={label} type="button" onClick={() => openExternal(href)}
+            <button key={label} type="button" onClick={() => (href === '#cookies' ? openConsentSettings() : openExternal(href))}
               className="btn-glass"
               style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', fontSize: 13, width: '100%', textAlign: 'left' }}>
               {t(label)}
